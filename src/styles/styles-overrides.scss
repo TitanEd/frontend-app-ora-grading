@@ -13,15 +13,42 @@
   color: var(--pgn-color-text-muted);
   font-size: var(--pgn-typography-font-size-sm);
   margin-bottom: var(--pgn-spacing-spacer-2, 0.5rem);
+  // R7 (authoring / gradebook / communications same rule): one line; long course name ellipsizes.
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0;
 }
 
-.ca-breadcrumb .ca-breadcrumb-icon {
+.ca-breadcrumb .ca-breadcrumb-icon,
+.ca-breadcrumb .ca-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   opacity: 0.7;
+  gap: .5rem;
+  text-align: left;
+  white-space: nowrap;
 
-  .custom-icon {
+  .custom-icon,
+  .pgn__icon,
+  .icon {
+    flex-shrink: 0;
     width: var(--pgn-size-icon-sm, 1rem);
     height: var(--pgn-size-icon-sm, 1rem);
-    margin-right: var(--pgn-spacing-spacer-1, 0.25rem);
+    margin: 0 !important;
+    margin-inline-end: .25rem;
   }
 
   &:hover {
@@ -31,17 +58,53 @@
 }
 
 .ca-breadcrumb .ca-breadcrumb-divider {
-  margin: 0 var(--pgn-spacing-spacer-2, 0.5rem);
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 .5rem !important;
+  padding: 0 !important;
+  text-align: center !important;
 }
 
 .ca-breadcrumb .ca-breadcrumb-current {
   color: var(--pgn-color-text-muted);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+// Same course-title style at every width (R5): match TitanEd MFEs (1.25rem / weight 700).
 .ca-title {
-  font-weight: var(--pgn-typography-font-weight-semi-bold);
-  font-size: var(--pgn-typography-font-size-h4-base, var(--pgn-typography-font-size-h3-base));
+  font-weight: var(--pgn-typography-font-weight-bold, 700);
+  font-size: 1.25rem;
+  line-height: 1.3;
   color: var(--pgn-color-text-base);
+}
+
+// core course-tabs-navigation / muted text used fixed #eaeaea / #707070
+.course-tabs-navigation {
+  border-bottom-color: var(--pgn-color-light-400);
+}
+
+.text-muted,
+.text-gray-700 {
+  color: var(--pgn-color-text-muted) !important;
+}
+
+// UI-23: table headers use the data-table header text token (readable in dark mode).
+.pgn__data-table th,
+.pgn__data-table thead th,
+.pgn__data-table th span,
+.pgn__data-table th span span {
+  color: var(--pgn-color-data-table-header-text, var(--pgn-color-text-base));
 }
 
 // Max-width + L/R pad come from brand tels-content-width
@@ -327,7 +390,8 @@
         display: block;
         width: 100%;
         max-width: 100%;
-        overflow-x: hidden;
+        overflow-x: auto;
+        position: relative;
     }
     [dir="ltr"] .review-actions .review-actions-status {
         margin-left: 0;
@@ -442,5 +506,241 @@
     .pgn__selectable_box {
       border-radius: var(--pgn-size-border-radius-base);
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // ORA grading — R1–R9 phone/tablet (same rules as gradebook / communications)
+  // ---------------------------------------------------------------------------
+
+  // Back to responses: arrow then text, left-aligned (R3).
+  .container-fluid > a.pgn__hyperlink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .5rem;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  // Empty submission box (UI-24): centred block at all widths (R2 / empty-state).
+  .empty-submission {
+    width: 100%;
+    max-width: min(100%, 32rem);
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-inline: var(--pgn-spacing-spacer-3, 1rem);
+    text-align: center;
+
+    > img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  // Title + launch icon: wrap left-aligned (R3 / R7).
+  .ora-title-row {
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    .h3 {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // Submissions table: filters / actions / scroll (R1 / R2 / R7).
+  .submissions-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    .pgn__data-table-wrapper,
+    .pgn__data-table-layout-wrapper,
+    .pgn__data-table-container {
+      overflow-x: auto;
+      position: relative;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pgn__data-table {
+      width: max-content;
+      min-width: 100%;
+
+      th,
+      td,
+      .pgn__data-table-cell-wrap {
+        min-width: 8rem;
+        max-width: none;
+      }
+    }
+
+    // Filter / action toolbar: full-width stack on phones; wrap left on tablet+.
+    .pgn__data-table-actions-wrapper,
+    .pgn__table-actions,
+    .pgn__data-table-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: flex-start;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    // Card-like filter / status headers: title left, actions right (R7).
+    .pgn__data-table-status-bar,
+    .pgn__card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+
+      > *:first-child {
+        min-width: 0;
+        text-align: left;
+      }
+
+      > *:last-child {
+        flex: 0 0 auto;
+        margin-inline-start: auto;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .pgn__data-table-actions-wrapper,
+      .pgn__table-actions,
+      .pgn__data-table-filters,
+      .pgn__data-table-filters-breakout-filter {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        > *,
+        .pgn__form-group,
+        .form-control,
+        .pgn__form-control-decorator-group,
+        .pgn__form-control,
+        select,
+        .btn,
+        .view-all-responses-btn {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box;
+        }
+      }
+
+      .pgn__data-table-status-bar,
+      .pgn__card-header {
+        flex-direction: column;
+        align-items: stretch;
+
+        > *:last-child {
+          margin-inline-start: 0;
+          width: 100%;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  // Review modal action row: wrap left-aligned; full-width controls on phones.
+  .review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: flex-start !important;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+
+    @media (max-width: 575.98px) {
+      flex-direction: column;
+      align-items: stretch;
+
+      .btn,
+      .pgn__stateful-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .main-content .form-control,
+    .main-content .pgn__form-control-decorator-group,
+    .main-content select,
+    .pgn__modal-layer .form-control,
+    .pgn__modal-layer .pgn__form-control-decorator-group,
+    .pgn__modal-layer select {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- UI-111-ora-grading: customizable select
+ *
+ * Chrome/Edge 135+: the open option list uses brand colours. Firefox/Safari keep the
+ * native OS picker (cannot be styled). The closed control keeps its existing border,
+ * radius, padding, height and font — only appearance opts into base-select.
+ */
+@supports (appearance: base-select) {
+  .tels-custom-ora-grading select {
+    appearance: base-select;
+    font-style: normal;
+  }
+
+  .tels-custom-ora-grading select::picker(select) {
+    appearance: base-select;
+    border: 1px solid var(--pgn-color-border, var(--pgn-color-light-400));
+    border-radius: .5rem;
+    background: var(--pgn-color-bg-base);
+    padding: .25rem;
+    box-shadow: var(--pgn-elevation-box-shadow-down-2);
+    max-height: 50vh;
+  }
+
+  .tels-custom-ora-grading select option {
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    color: var(--pgn-color-text-base);
+    font-style: normal;
+  }
+
+  .tels-custom-ora-grading select option:hover,
+  .tels-custom-ora-grading select option:focus-visible {
+    background: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+  }
+
+  .tels-custom-ora-grading select option:checked {
+    background: var(--pgn-color-primary-base);
+    color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+    font-weight: 600;
+  }
+
+  .tels-custom-ora-grading select option::checkmark {
+    display: none;
+  }
+
+  /* Paragon/Bootstrap paint the chevron via background-image — hide the UA picker-icon. */
+  .tels-custom-ora-grading select.form-control::picker-icon,
+  .tels-custom-ora-grading select.custom-select::picker-icon,
+  .tels-custom-ora-grading select.pgn__form-control::picker-icon {
+    display: none;
+  }
+
+  /* Selects without a background-image chevron keep one base-select icon, tinted. */
+  .tels-custom-ora-grading select:not(.form-control):not(.custom-select):not(.pgn__form-control)::picker-icon {
+    color: var(--pgn-color-text-base);
   }
 }

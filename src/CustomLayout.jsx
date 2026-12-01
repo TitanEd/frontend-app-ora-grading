@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import React, { useContext, useEffect, useState } from 'react';
 
 import { Spinner } from '@openedx/paragon';
@@ -7,15 +6,18 @@ import {
 } from '@openedx/paragon/icons';
 import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 // Installed from package.json. Run npm install before lint/build if this stays unresolved.
-// eslint-disable-next-line import/no-unresolved
+// eslint-disable-next-line import/no-unresolved, import/extensions
 import { MainHeader, Sidebar, SidebarProvider } from 'titaned-frontend-library';
 
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 import { AppContext } from '@edx/frontend-platform/react';
 
 import CustomApp from './CustomApp';
+// TypeScript module in a JS MFE (no tsconfig) — same pattern as gradebook.
+// eslint-disable-next-line import/no-unresolved, import/extensions
 import customGetUserMenuItems from './utils/customGetUserMenuItems';
 import getLearnerDashboardUrl from './utils/getLearnerDashboardUrl';
 import { useSiteFeatures, withSiteFeatures } from './useSiteFeatures';
@@ -27,8 +29,6 @@ import HeaderExtras, { headerUser } from './customHeaderExtras';
 import('titaned-frontend-library/dist/index.css');
 import('./styles/styles-overrides.scss');
 import('./styles/custom-layout.scss');
-
-
 
 // Design tokens for the custom UI are scoped to this class
 // (tels-brand-openedx paragon/custom_ora-grading.scss).
@@ -51,7 +51,7 @@ const fetchNavigationItems = async () => {
     }
     return response.data;
   } catch (error) {
-    console.warn('Failed to fetch navigation items, using defaults:', error);
+    logError(error);
     return DEFAULT_MENU_CONFIG;
   }
 };
@@ -123,7 +123,7 @@ const CustomLayout = () => {
         );
         if (response.data) { setUserMenuItemsFromAPI(response.data); }
       } catch (err) {
-        console.error('Failed to load user menu from API', err);
+        logError(err);
         setUserMenuItemsFromAPI({});
       }
     };
